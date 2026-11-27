@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4e8f1">
+<title>وِردك مع بثينة</title>
+<style>
+:root{--rose:#f4e8f1;--lav:#eee9f8;--cream:#fffaf5;--plum:#65466d;--gold:#bd9865;--ink:#443648;--muted:#88798c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{padding:30px 16px 25px;text-align:center;background:linear-gradient(135deg,#f7e6ef,#eae5f7);border-radius:0 0 30px 30px}
+header .moon{font-size:38px}h1{margin:7px;color:var(--plum);font-size:27px}header p{margin:5px}
+main{max-width:820px;margin:auto;padding:16px}.notice{background:#fff;border:1px solid #eadde9;border-radius:16px;padding:13px;margin:12px 0;color:#76677b;font-size:14px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{min-height:82px;background:#fff;border:1px solid #eadde9;border-radius:19px;padding:14px 8px;text-align:center;color:var(--plum);font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 4px 14px #533d500d;transition:.18s}.tile:active,.btn:active{transform:scale(.97)}
+button,select,input{font:inherit}.btn{background:var(--plum);color:#fff;border:0;border-radius:24px;padding:11px 17px;cursor:pointer;margin:4px}.light{background:#f0eaf3;color:#543c5c}
+.panel{margin-top:18px;background:#fff;border:1px solid #eadce9;border-radius:22px;padding:17px;box-shadow:0 5px 18px #533d500c;animation:appear .22s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.panel h2{color:var(--plum);margin:10px 0 16px}.dhikr{padding:16px 3px;border-bottom:1px solid #f0eaf0}.dhikr:last-child{border:0}.arabic{font-size:21px;line-height:2.1;text-align:center;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.8}.counter{font-size:18px;color:var(--plum);font-weight:bold}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:center}
+select,input{padding:10px;border:1px solid #d9c9dc;border-radius:11px;background:#fff;max-width:100%}label{display:block;margin:10px 0}.ayah{padding:10px 4px;border-bottom:1px solid #eee;line-height:2.2;font-size:20px}.section-note{background:#faf5fa;border-radius:13px;padding:11px;line-height:1.8}
+footer{text-align:center;padding:25px;color:#947e98;font-size:13px}
+@media(max-width:420px){.grid{gap:8px}.tile{font-size:14px;padding:13px 5px;min-height:75px}.arabic{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="moon">🌙</div><h1>وِردك مع بثينة</h1><p>طمأنينة لقلبك، ونور ليومك 💗</p></header>
+<main>
+<div class="notice">مرحبًا بكِ 🌸 اختاري وردك. المصحف ومواقيت الصلاة يحتاجان اتصالًا بالإنترنت.</div>
+<div class="grid" id="homeGrid">
+<button class="tile" onclick="showDhikr('morning')">🌅 أذكار الصباح</button>
+<button class="tile" onclick="showDhikr('evening')">🌇 أذكار المساء</button>
+<button class="tile" onclick="showDhikr('sleep')">🌙 أذكار النوم</button>
+<button class="tile" onclick="showDhikr('wake')">☀️ أذكار الاستيقاظ</button>
+<button class="tile" onclick="showDhikr('after')">🤲 بعد الصلاة</button>
+<button class="tile" onclick="showDuas()">💗 أدعية مختارة</button>
+<button class="tile" onclick="showRuqya()">✨ الرقية الشرعية</button>
+<button class="tile" onclick="showMulk()">📖 سورة الملك</button>
+<button class="tile" onclick="showTasbih()">📿 المسبحة</button>
+<button class="tile" onclick="showQuran()">📚 المصحف الشريف</button>
+<button class="tile" onclick="showPrayer()">🕌 مواقيت الصلاة</button>
+<button class="tile" onclick="showRamadan()">🌙 رمضان</button>
+<button class="tile" onclick="showQibla()">🧭 اتجاه القبلة</button>
+</div>
+<section id="view" aria-live="polite"></section>
+</main><footer>وِردك مع بثينة • جعل الله هذا العمل نافعًا 💗</footer>
+<script>
+const view=document.getElementById('view'), grid=document.getElementById('homeGrid');
+const adhkar={
+morning:[
+["أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,"صحيح مسلم"],
+["اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",1,"أبو داود والترمذي"],
+["اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",1,"صحيح البخاري"],
+["رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",3,"أبو داود والترمذي"],
+["اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",4,"أبو داود"],
+["اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",1,"أبو داود"],
+["اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",3,"أبو داود"],
+["حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,"أبو داود"],
+["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100,"صحيح مسلم"],
+["قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",3,"سورة الإخلاص؛ أبو داود والترمذي"],
+["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",3,"سورة الفلق؛ أبو داود والترمذي"],
+["قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"سورة الناس؛ أبو داود والترمذي"],
+["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي",1,"أبو داود وابن ماجه"]
+],
+evening:[
+["أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,"صحيح مسلم"],
+["اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",1,"أبو داود والترمذي"],
+["أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",1,"أحمد"],
+["رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",3,"أبو داود والترمذي"],
+["اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",4,"أبو داود"],
+["اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",1,"أبو داود"],
+["اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",3,"أبو داود"],
+["حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,"أبو داود"],
+["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100,"صحيح مسلم"],
+["قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",3,"سورة الإخلاص؛ أبو داود والترمذي"],
+["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",3,"سورة الفلق؛ أبو داود والترمذي"],
+["قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"سورة الناس؛ أبو داود والترمذي"]
+],
+sleep:[
+["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",1,"صحيح البخاري"],
+["بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",1,"صحيح البخاري ومسلم"],
+["اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",1,"صحيح البخاري ومسلم"],
+["اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",3,"أبو داود والترمذي"],
+["آية الكرسي: اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"البقرة: 255؛ صحيح البخاري"]
+],
+wake:[
+["الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",1,"صحيح البخاري"],
+["الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",1,"الترمذي"],
+["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، رَبِّ اغْفِرْ لِي",1,"صحيح البخاري"]
+],
+after:[
+["أَسْتَغْفِرُ اللَّهَ",3,"صحيح مسلم"],
+["اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",1,"صحيح مسلم"],
+["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",1,"صحيح البخاري ومسلم"],
+["سُبْحَانَ اللَّهِ",33,"صحيح مسلم"],
+["الْحَمْدُ لِلَّهِ",33,"صحيح مسلم"],
+["اللَّهُ أَكْبَرُ",33,"صحيح مسلم"],
+["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",1,"صحيح مسلم"]
+]};
+const names={morning:"أذكار الصباح",evening:"أذكار المساء",sleep:"أذكار النوم",wake:"أذكار الاستيقاظ",after:"أذكار بعد الصلاة"};
+function shell(title,body){grid.style.display='none';view.innerHTML=`<div class="panel"><button class="btn light" onclick="home()">← الرئيسية</button><h2>${title}</h2>${body}</div>`;window.scrollTo({top:0,behavior:'smooth'})}
+function home(){view.innerHTML='';grid.style.display='grid';window.scrollTo({top:0,behavior:'smooth'})}
+function showDhikr(k){let a=adhkar[k]||[];shell(names[k],a.map((x,i)=>`<article class="dhikr"><p class="arabic">${x[0]}</p><p class="muted">التكرار: ${x[1]} • المصدر: ${x[2]}</p><div class="row"><span class="counter" id="c${k}${i}" data-v="0">0 / ${x[1]}</span><button class="btn" onclick="tick('${k}',${i},${x[1]})">تسبيح ✓</button><button class="btn light" onclick="resetOne('${k}',${i},${x[1]})">إعادة</button></div></article>`).join(''))}
+function tick(k,i,max){let e=document.getElementById('c'+k+i),v=Math.min(max,Number(e.dataset.v||0)+1);e.dataset.v=v;e.textContent=v+' / '+max}
+function resetOne(k,i,max){let e=document.getElementById('c'+k+i);e.dataset.v=0;e.textContent='0 / '+max}
+function showDuas(){shell("أدعية من القرآن والسنة",`
+<article class="dhikr"><p class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p class="muted">البقرة: 201</p></article>
+<article class="dhikr"><p class="arabic">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</p><p class="muted">الأنبياء: 87</p></article>
+<article class="dhikr"><p class="arabic">رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ</p><p class="muted">القصص: 24</p></article>
+<article class="dhikr"><p class="arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى</p><p class="muted">صحيح مسلم</p></article>
+<article class="dhikr"><p class="arabic">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</p><p class="muted">أبو داود والنسائي</p></article>`)}
+function showRuqya(){shell("الرقية الشرعية",`<p class="section-note">اقرئي بنية الرقية والاستشفاء، مع اعتقاد أن الشفاء من الله وحده. افتحي السورة من المصحف لقراءة نصها كاملًا دون اختصار.</p><div class="row"><button class="btn" onclick="loadSurah(1)">سورة الفاتحة</button><button class="btn" onclick="loadSurah(2,255)">آية الكرسي</button><button class="btn" onclick="loadSurah(2,285)">آخر آيتين من البقرة</button><button class="btn" onclick="loadSurah(112)">الإخلاص</button><button class="btn" onclick="loadSurah(113)">الفلق</button><button class="btn" onclick="loadSurah(114)">الناس</button></div><div id="quranText"></div>`)}
+function showMulk(){shell("سورة الملك",`<div id="quranText" class="section-note">جارٍ تحميل السورة...</div>`);loadSurah(67)}
+const surahNames=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+function showQuran(){shell("المصحف الشريف",`<p class="section-note">اختاري السورة لعرض آياتها كاملة. يلزم اتصال بالإنترنت.</p><div class="row"><select id="surahSelect"></select><button class="btn" onclick="loadSurah(document.getElementById('surahSelect').value)">افتحي السورة</button></div><div id="quranText"></div>`);let s=document.getElementById('surahSelect');surahNames.forEach((n,i)=>s.add(new Option(n+' • '+(i+1),i+1)))}
+async function loadSurah(n,start){let target=document.getElementById('quranText');if(!target){showQuran();target=document.getElementById('quranText')}target.innerHTML='جارٍ تحميل الآيات...';try{let r=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani');let j=await r.json();if(j.code!==200)throw Error();let ayahs=j.data.ayahs;if(start)ayahs=ayahs.filter(a=>a.numberInSurah>=start && a.numberInSurah<= (n==2?286:ayahs.length));target.innerHTML='<h3>'+j.data.name+'</h3>'+ayahs.map(a=>`<div class="ayah">${a.text} <span class="muted">﴿${a.numberInSurah}﴾</span></div>`).join('')}catch(e){target.textContent='تعذر تحميل القرآن. تحققي من الإنترنت وحاولي مجددًا.'}}
+function showTasbih(){shell("المسبحة الإلكترونية",`<p class="counter" id="tasCount" style="font-size:48px;text-align:center">0</p><div class="row"><button class="btn" onclick="tasAdd()">سبّحي 📿</button><button class="btn light" onclick="tasReset()">إعادة</button></div><label>اختاري الذكر <select id="tasText"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option></select></label>`)}
+let tn=0;function tasAdd(){document.getElementById('tasCount').textContent=++tn}function tasReset(){tn=0;document.getElementById('tasCount').textContent=tn}
+const wilayas=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+function showPrayer(){shell("مواقيت الصلاة",`<label>الولاية <select id="wilaya">${wilayas.map(x=>`<option ${x==='البليدة'?'selected':''}>${x}</option>`).join('')}</select></label><label>البلدية <input id="city" value="Blida" placeholder="اكتبي البلدية باللاتينية إن أمكن"></label><button class="btn" onclick="getPrayer()">اعرضي المواقيت</button><div id="times"></div><p class="muted">تُجلب المواقيت من خدمة الحساب الفلكي، وقد تختلف دقائق قليلة حسب طريقة الحساب المعتمدة محليًا.</p>`)}
+async function getPrayer(){let c=document.getElementById('city').value.trim(),w=document.getElementById('wilaya').value,t=document.getElementById('times');if(!c){t.textContent='اكتبي اسم البلدية.';return}t.textContent='جارٍ جلب المواقيت...';try{let r=await fetch('https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(c)+'&country=Algeria&method=19');let j=await r.json();if(j.code!==200)throw Error();let x=j.data.timings;t.innerHTML='<h3>'+w+' • '+c+'</h3>'+['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map((k,i)=>`<p>${['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'][i]}: <b>${x[k]}</b></p>`).join('')}catch(e){t.textContent='لم نتمكن من جلب المواقيت. تحققي من اسم البلدية والإنترنت.'}}
+function showRamadan(){shell("رمضان المبارك 🌙",`<p class="section-note">الفجر وقت الإمساك والمغرب وقت الإفطار وفق المواقيت التي يعرضها قسم الصلاة. تأكدي من التقويم المحلي لبلديتك.</p><button class="btn" onclick="showPrayer()">اختيار المكان ومواقيت الصلاة</button><p class="muted">لا توجد تنبيهات خلفية مضمونة في هذه النسخة؛ يلزم إبقاء الصفحة مفتوحة لأي تنبيه تجريبي.</p>`)}
+function showQibla(){shell("اتجاه القبلة 🧭",`<p>نحتاج إذنك لموقع الهاتف لحساب اتجاه القبلة.</p><button class="btn" onclick="getQibla()">تحديد موقعي وحساب القبلة</button><div id="qiblaResult"></div><p class="muted">يلزم HTTPS والسماح بإذن الموقع. استعملي بوصلة الهاتف لتوجيهه.</p>`)}
+function getQibla(){let out=document.getElementById('qiblaResult');if(!navigator.geolocation){out.textContent='المتصفح لا يدعم تحديد الموقع';return}out.textContent='جارٍ تحديد الموقع...';navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude,lon=p.coords.longitude,ml=21.4225*Math.PI/180,mo=39.8262*Math.PI/180,la=lat*Math.PI/180,lo=lon*Math.PI/180,y=Math.sin(mo-lo),x=Math.cos(la)*Math.tan(ml)-Math.sin(la)*Math.cos(mo-lo),deg=(Math.atan2(y,x)*180/Math.PI+360)%360;out.innerHTML='اتجاه القبلة من الشمال مع عقارب الساعة: <b>'+deg.toFixed(1)+'°</b>'},()=>out.textContent='تعذر تحديد الموقع. اسمحي بإذن الموقع وحاولي مجددًا.')}
+</script></body></html>
