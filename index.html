@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#39244F">
+<title>وِردك مع بثينة</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#FBF7F3;color:#39244F;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ background:#39244F;color:#F9E5EF;
+ padding:30px 20px 35px;border-radius:0 0 30px 30px;
+ text-align:center;
+}
+header .flower{font-size:30px}
+header h1{font-size:27px;margin:10px 0}
+header p{color:#E8D5E3;font-size:14px}
+main{padding:20px;max-width:650px;margin:auto}
+.welcome{
+ background:#F6DCE8;border-radius:20px;padding:20px;
+ margin-bottom:20px;line-height:1.9;
+}
+h2{font-size:20px}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.tile{
+ border:1px solid #E9DCCB;background:white;
+ border-radius:18px;padding:20px 10px;
+ text-align:center;color:#39244F;
+ cursor:pointer;font-size:16px;
+ box-shadow:0 3px 12px #39244F0b;
+}
+.tile span{display:block;font-size:28px;margin-bottom:10px}
+.tile:active{transform:scale(.97)}
+.card{
+ background:white;border:1px solid #E9DCCB;
+ padding:18px;border-radius:18px;margin:13px 0;
+ line-height:2;font-size:18px;
+}
+button{
+ border:0;border-radius:13px;padding:12px 18px;
+ background:#39244F;color:white;font-size:15px;
+ cursor:pointer;font-family:inherit;
+}
+button.soft{background:#F6DCE8;color:#39244F}
+button:active{opacity:.8}
+.counter{
+ text-align:center;background:#F6DCE8;
+ border-radius:25px;padding:25px;margin:15px 0;
+}
+#number{font-size:55px;font-weight:bold;margin:15px}
+.small{font-size:13px;color:#806D80}
+nav{
+ position:sticky;bottom:0;background:#fff;
+ border-top:1px solid #E9DCCB;
+ display:flex;justify-content:space-around;
+ padding:12px 3px;z-index:5;
+}
+nav button{background:transparent;color:#39244F;padding:9px 6px;font-size:13px}
+nav button.active{background:#F6DCE8}
+.page{display:none}
+.page.active{display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:#806D80;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="flower">🌷</div>
+ <h1>وِردك مع بثينة</h1>
+ <p>كل يوم ذكر، وكل ذكر طمأنينة</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="welcome">
+  <strong>أهلاً بك في وِردك مع بثينة 💗</strong>
+  <div>اجعلي لسانك رطباً بذكر الله، واجعلي الذكر رفيق يومك.</div>
+ </div>
+ <h2>ماذا تريد أن تقرأ اليوم؟</h2>
+ <div class="grid">
+  <button class="tile" onclick="showPage('morning')"><span>🌅</span>أذكار الصباح</button>
+  <button class="tile" onclick="showPage('evening')"><span>🌙</span>أذكار المساء</button>
+  <button class="tile" onclick="showPage('sleep')"><span>✨</span>أذكار النوم</button>
+  <button class="tile" onclick="showPage('tasbih')"><span>📿</span>المسبحة الإلكترونية</button>
+ </div>
+ <div class="card" style="text-align:center;margin-top:20px">
+  <div style="font-size:27px">🤍</div>
+  <strong>تذكير لطيف</strong>
+  <p>﴿ألا بذكر الله تطمئن القلوب﴾</p>
+  <span class="small">سورة الرعد، الآية 28</span>
+ </div>
+</section>
+
+<section id="morning" class="page">
+ <h2>🌅 أذكار الصباح</h2>
+ <p class="small">ابدأ يومك بذكر الله.</p>
+ <div id="morningList"></div>
+</section>
+
+<section id="evening" class="page">
+ <h2>🌙 أذكار المساء</h2>
+ <p class="small">اختم يومك بذكر الله.</p>
+ <div id="eveningList"></div>
+</section>
+
+<section id="sleep" class="page">
+ <h2>✨ أذكار النوم</h2>
+ <div id="sleepList"></div>
+</section>
+
+<section id="tasbih" class="page">
+ <h2>📿 المسبحة الإلكترونية</h2>
+ <div class="counter">
+  <div>سبحان الله وبحمده</div>
+  <div id="number">0</div>
+  <button onclick="increment()" style="width:115px;height:115px;border-radius:100%;font-size:20px">تسبيح</button>
+  <div class="actions" style="justify-content:center">
+   <button class="soft" onclick="resetCounter()">إعادة العداد</button>
+  </div>
+ </div>
+ <p class="small" style="text-align:center">اجعلي وقتك عامراً بذكر الله 🤍</p>
+</section>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠 الرئيسية</button>
+ <button onclick="showPage('morning',this)">🌅 الصباح</button>
+ <button onclick="showPage('evening',this)">🌙 المساء</button>
+ <button onclick="showPage('tasbih',this)">📿 التسبيح</button>
+</nav>
+
+<footer>وِردك مع بثينة 🌷<br>صُنع بحب، ليكون الذكر رفيق يومك</footer>
+
+<script>
+const morning=[
+["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
+["اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.","مرة واحدة"],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.","ثلاث مرات"],
+["سبحان الله وبحمده.","100 مرة"]
+];
+const evening=[
+["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
+["اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.","مرة واحدة"],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.","ثلاث مرات"],
+["سبحان الله وبحمده.","100 مرة"]
+];
+const sleep=[
+["باسمك اللهم أموت وأحيا.","مرة واحدة"],
+["باسمك ربي وضعت جنبي، وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.","مرة واحدة"],
+["اللهم قني عذابك يوم تبعث عبادك.","ثلاث مرات"]
+];
+function render(list,id){
+ document.getElementById(id).innerHTML=list.map((item,i)=>`
+ <div class="card">
+  <div>${item[0]}</div>
+  <p class="small">عدد التكرار: ${item[1]}</p>
+ </div>`).join('');
+}
+render(morning,'morningList');
+render(evening,'eveningList');
+render(sleep,'sleepList');
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+let count=0;
+function increment(){
+ count++;
+ document.getElementById('number').textContent=count;
+}
+function resetCounter(){
+ count=0;
+ document.getElementById('number').textContent=count;
+}
+</script>
+</body>
+</html>
