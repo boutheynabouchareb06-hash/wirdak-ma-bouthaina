@@ -3,215 +3,95 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#51265e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e9f1">
 <title>وِردك مع بثينة</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff7fa;color:#48264f;font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(135deg,#51265e,#a65b91);color:white;text-align:center;padding:30px 15px;border-radius:0 0 30px 30px}
-header h1{font-size:29px;margin:10px}
-header p{color:#f9e5ee}
-.flower{font-size:38px}
-main{max-width:750px;margin:auto;padding:16px}
-.welcome{background:#f5e4ed;border:1px solid #e8c8d8;border-radius:20px;padding:18px;text-align:center;margin:15px 0;line-height:1.9}
-h2{font-size:21px}
+body{margin:0;background:#fff8fb;color:#49334f;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#f4dce9,#e8def5);padding:30px 18px;text-align:center;border-radius:0 0 30px 30px}
+h1{font-size:29px;margin:8px}
+header p{margin:8px}
+main{max-width:650px;margin:auto;padding:18px}
+h2{color:#805b87}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:white;border:1px solid #ead6e1;border-radius:19px;padding:18px 8px;text-align:center;box-shadow:0 3px 10px #5b31500d;cursor:pointer;color:#51265e;font-size:15px;font-family:inherit}
-.item span{display:block;font-size:30px;margin-bottom:9px}
-.item:active{background:#f8e6ef}
-.panel{display:none;background:white;border-radius:20px;padding:18px;margin-top:18px;border:1px solid #ead6e1;line-height:2}
-.panel.active{display:block}
-.back{background:#eee0e9;border:0;border-radius:12px;padding:10px 16px;color:#51265e;font-family:inherit}
-.dhikr{background:#fff7fa;border:1px solid #efdce6;border-radius:15px;padding:15px;margin:12px 0;line-height:2.2}
-.counter{font-size:48px;text-align:center;margin:15px}
-.countbtn{background:#713d79;color:white;border:0;border-radius:50%;width:100px;height:100px;font-size:22px;display:block;margin:15px auto;font-family:inherit}
-.reset{display:block;margin:auto;border:0;border-radius:12px;padding:12px 18px;background:#f1dce8;color:#51265e;font-family:inherit}
-select{width:100%;padding:13px;border-radius:12px;border:1px solid #d8b8cc;font-family:inherit;background:white}
-.note{background:#f8edf3;padding:12px;border-radius:12px;font-size:14px}
-footer{text-align:center;color:#966e8d;padding:25px;font-size:13px}
+.card{background:white;border:1px solid #f0dce9;border-radius:18px;padding:17px;text-align:center;box-shadow:0 3px 12px #6b466010}
+.card button{border:0;background:none;color:#684875;font-size:16px;font-weight:bold;width:100%;padding:8px}
+button{cursor:pointer}
+#content{margin-top:20px}
+.dhikr{background:white;border:1px solid #ead9e9;border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.dhikr p{font-size:20px;line-height:2}
+.small{color:#947b98;font-size:13px}
+.count{background:#805b87;color:white;border:0;border-radius:25px;padding:12px 25px;font-size:17px}
+.back{background:#eaddec;color:#563b60;border:0;border-radius:12px;padding:10px 18px}
+footer{text-align:center;padding:25px;color:#987e9b}
 </style>
 </head>
 <body>
-
 <header>
-<div class="flower">🌸</div>
+<div style="font-size:35px">🌙</div>
 <h1>وِردك مع بثينة</h1>
-<p>أذكار • قرآن • أدعية • طمأنينة</p>
+<p>طمأنينة لقلبك، ونور ليومك 💗</p>
 </header>
-
 <main>
-<div class="welcome">
-<h2>يا جميلة، أهلاً بكِ 💗</h2>
-<p>ابدئي يومك بذكر الله، واجعلي قلبك مطمئناً بقربه.</p>
-<p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
+<h2>أهلًا بكِ في وِردك</h2>
+<div class="grid">
+<div class="card"><button onclick="show('morning')">🌅 أذكار الصباح</button></div>
+<div class="card"><button onclick="show('evening')">🌇 أذكار المساء</button></div>
+<div class="card"><button onclick="show('sleep')">🌙 أذكار النوم</button></div>
+<div class="card"><button onclick="show('prayer')">🤲 بعد الصلاة</button></div>
+<div class="card"><button onclick="show('duas')">💗 الأدعية</button></div>
+<div class="card"><button onclick="show('tasbih')">📿 المسبحة</button></div>
+<div class="card"><button onclick="show('quran')">📖 القرآن الكريم</button></div>
+<div class="card"><button onclick="show('ramadan')">🌙 رمضان</button></div>
+<div class="card"><button onclick="show('location')">📍 مواقيت الصلاة</button></div>
+<div class="card"><button onclick="show('ruqya')">✨ الرقية الشرعية</button></div>
 </div>
-
-<div id="home" class="grid">
-<button class="item" onclick="openPanel('morning')"><span>🌅</span>أذكار الصباح</button>
-<button class="item" onclick="openPanel('evening')"><span>🌇</span>أذكار المساء</button>
-<button class="item" onclick="openPanel('sleep')"><span>🌙</span>أذكار النوم</button>
-<button class="item" onclick="openPanel('prayer')"><span>🤲</span>أذكار بعد الصلاة</button>
-<button class="item" onclick="openPanel('quran')"><span>📖</span>القرآن الكريم</button>
-<button class="item" onclick="openPanel('mulk')"><span>✨</span>سورة الملك</button>
-<button class="item" onclick="openPanel('tasbih')"><span>📿</span>المسبحة الإلكترونية</button>
-<button class="item" onclick="openPanel('dua')"><span>🤍</span>أدعية من القرآن</button>
-<button class="item" onclick="openPanel('ruqya')"><span>🕊️</span>الرقية الشرعية</button>
-<button class="item" onclick="openPanel('times')"><span>🕌</span>مواقيت الصلاة</button>
-<button class="item" onclick="openPanel('qibla')"><span>🧭</span>اتجاه القبلة</button>
-<button class="item" onclick="openPanel('ramadan')"><span>🌙</span>قسم رمضان</button>
-<button class="item" onclick="openPanel('duha')"><span>☀️</span>الشروق وصلاة الضحى</button>
-<button class="item" onclick="openPanel('girl')"><span>🌷</span>رسالة لكل فتاة</button>
-</div>
-
-<section id="morning" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🌅 أذكار الصباح</h2>
-<div class="dhikr">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.</div>
-<div class="dhikr">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.</div>
-<div class="dhikr">رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.</div>
-<p class="note">هذه بداية المجموعة فقط. سنضيف بقية الأذكار مع التكرار والمصادر بعد مراجعتها.</p>
-</section>
-
-<section id="evening" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🌇 أذكار المساء</h2>
-<div class="dhikr">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.</div>
-<div class="dhikr">اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.</div>
-<p class="note">سنضيف بقية أذكار المساء مع عدد التكرار والمصادر.</p>
-</section>
-
-<section id="sleep" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🌙 أذكار النوم</h2>
-<div class="dhikr">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.</div>
-<div class="dhikr">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.</div>
-</section>
-
-<section id="prayer" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🤲 أذكار بعد الصلاة</h2>
-<div class="dhikr">أَسْتَغْفِرُ اللَّهَ. (ثلاث مرات)</div>
-<div class="dhikr">اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.</div>
-<div class="dhikr">سُبْحَانَ اللَّهِ (33 مرة)، وَالْحَمْدُ لِلَّهِ (33 مرة)، وَاللَّهُ أَكْبَرُ (33 مرة).</div>
-</section>
-
-<section id="quran" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>📖 القرآن الكريم</h2>
-<p>المصحف الشريف كاملاً سيكون في هذا القسم، مع السور والآيات وإمكانية متابعة القراءة من آخر موضع.</p>
-<p class="note">لم نضف نص المصحف بعد. سنربطه بمصدر قرآني موثوق ومراجع.</p>
-</section>
-
-<section id="mulk" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>✨ سورة الملك</h2>
-<p>سنضيف السورة كاملة بالرسم الصحيح والتشكيل، مع مراجعة النص قبل النشر.</p>
-</section>
-
-<section id="tasbih" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>📿 المسبحة الإلكترونية</h2>
-<div class="counter" id="number">0</div>
-<button class="countbtn" onclick="increment()">سبّحي</button>
-<button class="reset" onclick="resetCount()">تصفير العداد</button>
-</section>
-
-<section id="dua" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🤍 أدعية من القرآن</h2>
-<div class="dhikr">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.</div>
-<div class="dhikr">رَبِّ زِدْنِي عِلْمًا.</div>
-<div class="dhikr">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً.</div>
-</section>
-
-<section id="ruqya" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🕊️ الرقية الشرعية</h2>
-<p>سيضم هذا القسم آيات الرقية والأدعية الصحيحة من القرآن والسنة، مع مصادرها.</p>
-</section>
-
-<section id="times" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🕌 مواقيت الصلاة</h2>
-<p>اختاري الولاية التي تريدين عرض مواقيتها:</p>
-<select id="wilaya">
-<option>اختاري الولاية</option>
-<option>أدرار</option><option>الشلف</option><option>الأغواط</option>
-<option>أم البواقي</option><option>باتنة</option><option>بجاية</option>
-<option>بسكرة</option><option>بشار</option><option>البليدة</option>
-<option>البويرة</option><option>تمنراست</option><option>تبسة</option>
-<option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option>
-<option>الجزائر</option><option>الجلفة</option><option>جيجل</option>
-<option>سطيف</option><option>سعيدة</option><option>سكيكدة</option>
-<option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option>
-<option>قسنطينة</option><option>المدية</option><option>مستغانم</option>
-<option>المسيلة</option><option>معسكر</option><option>ورقلة</option>
-<option>وهران</option><option>البيض</option><option>إليزي</option>
-<option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option>
-<option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option>
-<option>خنشلة</option><option>سوق أهراس</option><option>تيبازة</option>
-<option>ميلة</option><option>عين الدفلى</option><option>النعامة</option>
-<option>عين تموشنت</option><option>غرداية</option><option>غليزان</option>
-<option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option>
-<option>بني عباس</option><option>عين صالح</option><option>عين قزام</option>
-<option>تقرت</option><option>جانت</option><option>المغير</option>
-<option>المنيعة</option>
-</select>
-<p class="note">اختيار الولاية موجود، وسنربطه بمصدر مواقيت الصلاة في المرحلة القادمة. المواقيت لا تظهر بعد في هذه النسخة.</p>
-</section>
-
-<section id="qibla" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🧭 اتجاه القبلة</h2>
-<p>سنضيف بوصلة القبلة بعد ربطها بموقع الهاتف وحساس الاتجاه.</p>
-</section>
-
-<section id="ramadan" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🌙 قسم رمضان</h2>
-<p>سيضم تقويم رمضان ومواقيت الإمساك والإفطار وجدول العبادات والختمة.</p>
-</section>
-
-<section id="duha" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>☀️ الشروق وصلاة الضحى</h2>
-<p>سنضيف وقت الشروق ووقت صلاة الضحى وفق مواقيت المدينة المختارة.</p>
-</section>
-
-<section id="girl" class="panel">
-<button class="back" onclick="goHome()">← رجوع</button>
-<h2>🌷 رسالة لكل فتاة</h2>
-<div class="dhikr">يا جميلة، لا تجعلي هموم الدنيا تنسيك أن الله قريب منك. ابدئي يومك بذكره، واطمئني أن رحمته أوسع من كل شيء. 💗</div>
-</section>
-
+<section id="content"></section>
 </main>
-
-<footer>
-صُنع بحب 🌸 وِردك مع بثينة
-</footer>
-
+<footer>صُنع بمحبة 💗 وِردك مع بثينة</footer>
 <script>
-function openPanel(id){
-document.getElementById('home').style.display='none';
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+const data={
+morning:[
+["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
+["اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","مرة واحدة"]
+],
+evening:[
+["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
+["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","مرة واحدة"]
+],
+sleep:[
+["باسمك اللهم أموت وأحيا.","مرة واحدة"]
+],
+prayer:[
+["أستغفر الله.","ثلاث مرات"],
+["اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام.","مرة واحدة"]
+]
+};
+function show(section){
+const area=document.getElementById("content");
+if(data[section]){
+area.innerHTML="<button class='back' onclick='home()'>رجوع</button><h2>"+titles[section]+"</h2>";
+data[section].forEach((item,i)=>{
+area.innerHTML+=`<div class="dhikr"><p>${item[0]}</p><div class="small">التكرار: ${item[1]}</div><button class="count" onclick="this.innerText='تمّ الذكر ✓'">تمّ الذكر</button></div>`;
+});
+return;
 }
-function goHome(){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById('home').style.display='grid';
-window.scrollTo(0,0);
+const messages={
+tasbih:"<h2>المسبحة الإلكترونية</h2><p id='number' style='font-size:35px'>0</p><button class='count' onclick='add()'>سبّحي 📿</button> <button class='back' onclick='reset()'>إعادة</button>",
+quran:"<h2>القرآن الكريم</h2><p>سيتم ربط المصحف كاملًا بـ114 سورة ونص الآيات من مصدر موثوق في المرحلة القادمة.</p>",
+ramadan:"<h2>رمضان 🌙</h2><p>سيُضاف تقويم رمضان والإمساك والإفطار والتنبيهات بعد ربط مواقيت مدينتك.</p>",
+location:"<h2>📍 تحديد المكان</h2><p>سنضيف اختيار الولاية والبلدية وحساب مواقيت الصلاة والقبلة بعد ربط خدمة موثوقة.</p>",
+duas:"<h2>الأدعية 🤲</h2><p>سيُضاف هنا دعاء الفرج والرزق والشفاء والهمّ، مع مصادر الأدعية.</p>",
+ruqya:"<h2>الرقية الشرعية</h2><p>سيُضاف نص الرقية من القرآن والسنة مع المصادر.</p>"
+};
+area.innerHTML="<button class='back' onclick='home()'>رجوع</button>"+(messages[section]||"");
 }
-let count=0;
-function increment(){
-count++;
-document.getElementById('number').textContent=count;
-}
-function resetCount(){
-count=0;
-document.getElementById('number').textContent=count;
-}
+const titles={morning:"أذكار الصباح",evening:"أذكار المساء",sleep:"أذكار النوم",prayer:"أذكار بعد الصلاة"};
+function home(){document.getElementById("content").innerHTML=""}
+let n=0;
+function add(){n++;document.getElementById("number").innerText=n}
+function reset(){n=0;document.getElementById("number").innerText=n}
 </script>
 </body>
 </html>
