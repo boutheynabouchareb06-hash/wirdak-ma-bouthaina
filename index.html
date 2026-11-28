@@ -120,4 +120,11 @@ async function getPrayer(){let c=document.getElementById('city').value.trim(),w=
 function showRamadan(){shell("رمضان المبارك 🌙",`<p class="section-note">الفجر وقت الإمساك والمغرب وقت الإفطار وفق المواقيت التي يعرضها قسم الصلاة. تأكدي من التقويم المحلي لبلديتك.</p><button class="btn" onclick="showPrayer()">اختيار المكان ومواقيت الصلاة</button><p class="muted">لا توجد تنبيهات خلفية مضمونة في هذه النسخة؛ يلزم إبقاء الصفحة مفتوحة لأي تنبيه تجريبي.</p>`)}
 function showQibla(){shell("اتجاه القبلة 🧭",`<p>نحتاج إذنك لموقع الهاتف لحساب اتجاه القبلة.</p><button class="btn" onclick="getQibla()">تحديد موقعي وحساب القبلة</button><div id="qiblaResult"></div><p class="muted">يلزم HTTPS والسماح بإذن الموقع. استعملي بوصلة الهاتف لتوجيهه.</p>`)}
 function getQibla(){let out=document.getElementById('qiblaResult');if(!navigator.geolocation){out.textContent='المتصفح لا يدعم تحديد الموقع';return}out.textContent='جارٍ تحديد الموقع...';navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude,lon=p.coords.longitude,ml=21.4225*Math.PI/180,mo=39.8262*Math.PI/180,la=lat*Math.PI/180,lo=lon*Math.PI/180,y=Math.sin(mo-lo),x=Math.cos(la)*Math.tan(ml)-Math.sin(la)*Math.cos(mo-lo),deg=(Math.atan2(y,x)*180/Math.PI+360)%360;out.innerHTML='اتجاه القبلة من الشمال مع عقارب الساعة: <b>'+deg.toFixed(1)+'°</b>'},()=>out.textContent='تعذر تحديد الموقع. اسمحي بإذن الموقع وحاولي مجددًا.')}
-</script></body></html>
+</script><<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(error => console.error('Service worker registration failed:', error));
+  });
+}
+</script>/body></html>
