@@ -1,3 +1,4 @@
+<link rel="manifest" href="./manifest.json">
 {
   "background_color": "#e1d4e2",
   "dir": "ltr",
