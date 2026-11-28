@@ -1,0 +1,12 @@
+{
+  "background_color": "#e1d4e2",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "وردك مع بثينة",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "وردك",
+  "start_url": "/",
+  "theme_color": "#be0889",
+  "description": "تطبيق إسلامي للأذكار والقرآن الكريم ة\nوالأدعية ومواقيت الصلاة"
+}
