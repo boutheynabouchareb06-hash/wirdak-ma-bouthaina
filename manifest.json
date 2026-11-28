@@ -1,6 +1,5 @@
-<link rel="manifest" href="./manifest.json">
 {
-  "background_color": "#e1d4e2",
+  "background_color": "rgb(198, 31, 141)",
   "dir": "ltr",
   "display": "standalone",
   "name": "وردك مع بثينة",
@@ -8,6 +7,7 @@
   "scope": "/",
   "short_name": "وردك",
   "start_url": "/",
-  "theme_color": "#be0889",
-  "description": "تطبيق إسلامي للأذكار والقرآن الكريم ة\nوالأدعية ومواقيت الصلاة"
+  "theme_color": "#ffffff",
+  "id": "Wirdak_ma_bouthaina",
+  "description": "تطبيق إسلامي يجمع الأذكار اليومية والقرآن الكريم والأدعية والرقية الشرعية ومواقيت الصلاة."
 }
